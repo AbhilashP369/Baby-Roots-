@@ -95,7 +95,7 @@ export function PhotoGallery() {
 
   const activeItem = activeIndex !== null ? filteredItems[activeIndex] ?? null : null;
   const shouldLoop = !shouldReduceMotion && filteredItems.length > 1;
-  const loopCopies = shouldLoop ? (filteredItems.length <= 2 ? 3 : 2) : 1;
+  const loopCopies = shouldLoop ? 2 : 1;
 
   const displaySlides = useMemo(() => {
     const slides: Array<{ item: GalleryItem; realIndex: number; copyIndex: number }> = [];
@@ -108,42 +108,10 @@ export function PhotoGallery() {
   }, [filteredItems, loopCopies]);
 
   useEffect(() => {
-    const el = sliderRef.current;
-    if (!el) return;
-    el.scrollLeft = 0;
-  }, [selectedCategory]);
-
-  useEffect(() => {
     return () => {
       if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
     };
   }, []);
-
-  // Smooth step-based auto-slide loop (zero per-frame JS work during vertical mobile scrolling)
-  useEffect(() => {
-    if (!shouldLoop || !isGalleryInView || isPaused || activeIndex !== null) return;
-
-    const el = sliderRef.current;
-    if (!el) return;
-
-    const intervalId = setInterval(() => {
-      const singleSetWidth = el.scrollWidth / loopCopies;
-      if (singleSetWidth <= 0) return;
-
-      const cardStep = Math.min(360, Math.max(260, Math.round(el.clientWidth * 0.72)));
-
-      if (el.scrollLeft >= singleSetWidth) {
-        el.scrollLeft -= singleSetWidth;
-      }
-
-      el.scrollBy({
-        left: cardStep,
-        behavior: 'smooth',
-      });
-    }, 3000);
-
-    return () => clearInterval(intervalId);
-  }, [activeIndex, isGalleryInView, isPaused, loopCopies, shouldLoop]);
 
   const pauseTemporarily = (delayMs = 1800) => {
     if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
@@ -156,19 +124,8 @@ export function PhotoGallery() {
   const scrollSliderBy = (direction: -1 | 1) => {
     const el = sliderRef.current;
     if (!el) return;
-    pauseTemporarily(2200);
-
-    const step = Math.max(280, Math.round(el.clientWidth * 0.75));
-    const singleSetWidth = el.scrollWidth / loopCopies;
-
-    if (shouldLoop && singleSetWidth > 0) {
-      if (direction === -1 && el.scrollLeft < step) {
-        el.scrollLeft += singleSetWidth;
-      } else if (direction === 1 && el.scrollLeft + step >= singleSetWidth * (loopCopies - 1)) {
-        el.scrollLeft -= singleSetWidth;
-      }
-    }
-
+    pauseTemporarily(2000);
+    const step = Math.max(260, Math.round(el.clientWidth * 0.65));
     el.scrollBy({
       left: direction * step,
       behavior: shouldReduceMotion ? 'auto' : 'smooth',
@@ -379,36 +336,20 @@ export function PhotoGallery() {
               <div
                 ref={sliderRef}
                 aria-label="Gallery slides"
-                className={`no-scrollbar flex gap-4 overflow-x-auto pb-3 sm:gap-5 ${
-                  filteredItems.length === 1 ? 'justify-center' : ''
-                }`}
+                className="no-scrollbar overflow-x-auto pb-3"
               >
-                <AnimatePresence mode="popLayout">
+                <div
+                  data-paused={!isGalleryInView || isPaused || activeIndex !== null ? 'true' : 'false'}
+                  className={`flex w-max gap-4 sm:gap-5 ${
+                    shouldLoop ? 'gallery-marquee-track' : 'mx-auto'
+                  }`}
+                >
                   {displaySlides.map(({ item, realIndex, copyIndex }) => {
                     const isDuplicate = copyIndex > 0;
                     return (
-                      <motion.div
+                      <div
                         key={`${selectedCategory}-${item.id}-${copyIndex}`}
                         aria-hidden={isDuplicate ? true : undefined}
-                        initial={
-                          shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }
-                        }
-                        whileInView={{ opacity: 1, y: 0 }}
-                        exit={
-                          shouldReduceMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, transition: { duration: 0.25, ease: MOTION_EASE } }
-                        }
-                        viewport={{ once: true, amount: 0.15 }}
-                        transition={
-                          shouldReduceMotion
-                            ? { duration: 0 }
-                            : {
-                                duration: 0.5,
-                                delay: Math.min(realIndex * 0.05, 0.25),
-                                ease: MOTION_EASE,
-                              }
-                        }
                         className="w-[78vw] max-w-[340px] shrink-0 sm:w-[320px] lg:w-[350px]"
                       >
                         <motion.button
@@ -450,10 +391,10 @@ export function PhotoGallery() {
                             </p>
                           </div>
                         </motion.button>
-                      </motion.div>
+                      </div>
                     );
                   })}
-                </AnimatePresence>
+                </div>
               </div>
 
               {/* Minimal centered arrow controls */}

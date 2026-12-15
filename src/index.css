@@ -97,6 +97,24 @@
   display: none;
 }
 
+@keyframes gallery-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gallery-marquee-track {
+  animation: gallery-marquee 22s linear infinite;
+  will-change: transform;
+}
+
+.gallery-marquee-track[data-paused='true'] {
+  animation-play-state: paused;
+}
+
 /* Desktop-only hover interactions */
 @media (hover: hover) {
   .approach-card {
@@ -156,5 +174,9 @@
   .gallery-caption-overlay {
     transition: none !important;
     transform: none !important;
+  }
+
+  .gallery-marquee-track {
+    animation: none !important;
   }
 }
