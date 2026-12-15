@@ -284,7 +284,7 @@ export function PhotoGallery() {
             <div
               role="group"
               aria-label="Filter gallery by category"
-              className="no-scrollbar flex max-w-full items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center"
+              className="flex max-w-full flex-wrap items-center justify-center gap-2 pb-1"
             >
               {categoryOptions.map((category) => {
                 const active = selectedCategory === category;
