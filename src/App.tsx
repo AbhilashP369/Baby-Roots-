@@ -9,8 +9,10 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { PhotoGallery } from './components/PhotoGallery';
+import { Reviews } from './components/Reviews';
 import { WaveDivider } from './components/WaveDivider';
 import { showGallery } from './config/gallery';
+import { showReviews } from './config/reviews';
 
 export default function App() {
   return (
@@ -34,6 +36,7 @@ export default function App() {
         <WaveDivider topColor="#EEF7F2" bottomColor="#FBF8F3" flip />
         {showGallery && <PhotoGallery />}
         <Branches />
+        {showReviews && <Reviews />}
         <Admissions />
       </main>
 
