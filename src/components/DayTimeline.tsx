@@ -64,9 +64,8 @@ export function DayTimeline() {
 
   useEffect(() => {
     const updateSizes = () => {
-      if (viewportBoxRef.current) {
-        setViewportWidth(viewportBoxRef.current.clientWidth);
-      }
+      if (!viewportBoxRef.current || viewportBoxRef.current.clientWidth === 0) return;
+      setViewportWidth(viewportBoxRef.current.clientWidth);
       if (horizontalRowRef.current) {
         setRowWidth(horizontalRowRef.current.scrollWidth);
       }

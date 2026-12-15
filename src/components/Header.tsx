@@ -105,8 +105,8 @@ export function Header() {
       <header
         className={`sticky top-0 z-40 w-full transition-colors duration-300 ${
           scrolled
-            ? 'border-b border-teal-200/80 bg-gradient-to-r from-blush-50/92 via-cream/92 to-teal-50/92 backdrop-blur-md shadow-xs'
-            : 'border-b border-teal-100/90 bg-gradient-to-r from-blush-50/95 via-cream/95 to-teal-50/95'
+            ? 'border-b border-teal-200/80 bg-gradient-to-r from-blush-50/98 via-cream/98 to-teal-50/98 shadow-xs lg:from-blush-50/92 lg:via-cream/92 lg:to-teal-50/92 lg:backdrop-blur-md'
+            : 'border-b border-teal-100/90 bg-gradient-to-r from-blush-50/98 via-cream/98 to-teal-50/98'
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
@@ -157,18 +157,10 @@ export function Header() {
             transition={{ duration: shouldReduceMotion ? 0 : 0.3, ease: MOTION_EASE }}
             className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-cream bg-gradient-to-br from-blush-50 via-[#FAF4EC] to-teal-50 px-5 pt-4 pb-6 lg:hidden"
           >
-            {/* Subtle background pattern & glow inside overlay */}
+            {/* Subtle background pattern inside overlay */}
             <div
               aria-hidden="true"
-              className="bg-soft-dots pointer-events-none fixed inset-0 opacity-55"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none fixed -top-16 -right-16 h-52 w-52 rounded-full bg-pink-400/20 blur-3xl"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none fixed -bottom-16 -left-16 h-56 w-56 rounded-full bg-teal-300/25 blur-3xl"
+              className="bg-soft-dots pointer-events-none fixed inset-0 opacity-50"
             />
 
             <div className="relative z-10 flex shrink-0 items-center justify-between border-b border-teal-200/70 pb-3">
@@ -211,7 +203,7 @@ export function Header() {
                       delay: shouldReduceMotion ? 0 : index * 0.035,
                       ease: MOTION_EASE,
                     }}
-                    className="group flex min-h-13 items-center justify-between gap-3 rounded-2xl border border-teal-200/65 bg-white/85 px-4 py-3 shadow-2xs backdrop-blur-xs transition-colors hover:border-teal-300 hover:bg-white"
+                    className="group flex min-h-13 items-center justify-between gap-3 rounded-2xl border border-teal-200/65 bg-white/95 px-4 py-3 shadow-2xs transition-colors hover:border-teal-300 hover:bg-white"
                   >
                     <span className="flex items-center gap-3.5">
                       <span

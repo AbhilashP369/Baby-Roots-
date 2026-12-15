@@ -48,11 +48,19 @@ export function Hero() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 left-8 h-64 w-64 rounded-full bg-pink-400/20 blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(240, 120, 152, 0.16) 0%, transparent 70%)',
+        }}
+        className="pointer-events-none absolute -top-20 left-4 h-72 w-72 rounded-full"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-6 -bottom-16 h-72 w-72 rounded-full bg-teal-300/25 blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(122, 194, 198, 0.22) 0%, transparent 70%)',
+        }}
+        className="pointer-events-none absolute right-2 -bottom-16 h-80 w-80 rounded-full"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-10 lg:px-8 lg:py-14">

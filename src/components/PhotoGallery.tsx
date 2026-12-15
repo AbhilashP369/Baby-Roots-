@@ -119,41 +119,30 @@ export function PhotoGallery() {
     };
   }, []);
 
-  // Seamless infinite auto-slide loop paused on hover, focus, touch, off-screen, or lightbox open
+  // Smooth step-based auto-slide loop (zero per-frame JS work during vertical mobile scrolling)
   useEffect(() => {
     if (!shouldLoop || !isGalleryInView || isPaused || activeIndex !== null) return;
 
     const el = sliderRef.current;
     if (!el) return;
 
-    let frameId = 0;
-    let lastTime = performance.now();
-    let carry = 0;
-    const speedPxPerSec = 42;
-
-    const step = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-
+    const intervalId = setInterval(() => {
       const singleSetWidth = el.scrollWidth / loopCopies;
-      if (singleSetWidth > 0) {
-        carry += speedPxPerSec * dt;
-        const delta = Math.floor(carry);
-        if (delta >= 1) {
-          carry -= delta;
-          let nextLeft = el.scrollLeft + delta;
-          if (nextLeft >= singleSetWidth) {
-            nextLeft -= singleSetWidth;
-          }
-          el.scrollLeft = nextLeft;
-        }
+      if (singleSetWidth <= 0) return;
+
+      const cardStep = Math.min(360, Math.max(260, Math.round(el.clientWidth * 0.72)));
+
+      if (el.scrollLeft >= singleSetWidth) {
+        el.scrollLeft -= singleSetWidth;
       }
 
-      frameId = requestAnimationFrame(step);
-    };
+      el.scrollBy({
+        left: cardStep,
+        behavior: 'smooth',
+      });
+    }, 3000);
 
-    frameId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frameId);
+    return () => clearInterval(intervalId);
   }, [activeIndex, isGalleryInView, isPaused, loopCopies, shouldLoop]);
 
   const pauseTemporarily = (delayMs = 1800) => {

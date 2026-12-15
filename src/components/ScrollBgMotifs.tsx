@@ -131,14 +131,12 @@ export function ScrollBgMotifs({ targetRef, variant = 'warm' }: ScrollBgMotifsPr
   });
 
   // GPU-only transforms linked to scroll position
-  const ySlowUp = useTransform(scrollYProgress, [0, 1], [36, -36]);
-  const ySlowDown = useTransform(scrollYProgress, [0, 1], [-32, 32]);
-  const yMediumUp = useTransform(scrollYProgress, [0, 1], [52, -52]);
-  const xDriftRight = useTransform(scrollYProgress, [0, 1], [-18, 22]);
-  const xDriftLeft = useTransform(scrollYProgress, [0, 1], [20, -20]);
-  const rotateCW = useTransform(scrollYProgress, [0, 1], [-18, 28]);
-  const rotateCCW = useTransform(scrollYProgress, [0, 1], [16, -24]);
-  const scalePulse = useTransform(scrollYProgress, [0, 0.5, 1], [0.92, 1.06, 0.94]);
+  const ySlowDown = useTransform(scrollYProgress, [0, 1], [-24, 24]);
+  const yMediumUp = useTransform(scrollYProgress, [0, 1], [36, -36]);
+  const xDriftRight = useTransform(scrollYProgress, [0, 1], [-14, 16]);
+  const xDriftLeft = useTransform(scrollYProgress, [0, 1], [16, -14]);
+  const rotateCW = useTransform(scrollYProgress, [0, 1], [-14, 22]);
+  const rotateCCW = useTransform(scrollYProgress, [0, 1], [14, -20]);
 
   const motionOff = Boolean(shouldReduceMotion);
 
@@ -148,32 +146,32 @@ export function ScrollBgMotifs({ targetRef, variant = 'warm' }: ScrollBgMotifsPr
       topRight: 'text-teal-600',
       bottomLeft: 'text-root-400',
       bottomRight: 'text-leaf-500',
-      orbA: 'bg-pink-400/18',
-      orbB: 'bg-teal-300/20',
+      orbA: 'radial-gradient(circle, rgba(240, 120, 152, 0.14) 0%, transparent 70%)',
+      orbB: 'radial-gradient(circle, rgba(122, 194, 198, 0.18) 0%, transparent 70%)',
     },
     playful: {
       topLeft: 'text-teal-600',
       topRight: 'text-pink-500',
       bottomLeft: 'text-leaf-500',
       bottomRight: 'text-root-400',
-      orbA: 'bg-teal-300/20',
-      orbB: 'bg-pink-400/18',
+      orbA: 'radial-gradient(circle, rgba(122, 194, 198, 0.18) 0%, transparent 70%)',
+      orbB: 'radial-gradient(circle, rgba(240, 120, 152, 0.14) 0%, transparent 70%)',
     },
     teal: {
       topLeft: 'text-leaf-500',
       topRight: 'text-teal-600',
       bottomLeft: 'text-pink-500',
       bottomRight: 'text-root-400',
-      orbA: 'bg-teal-200/25',
-      orbB: 'bg-root-400/15',
+      orbA: 'radial-gradient(circle, rgba(179, 221, 221, 0.24) 0%, transparent 70%)',
+      orbB: 'radial-gradient(circle, rgba(208, 144, 96, 0.14) 0%, transparent 70%)',
     },
     botanical: {
       topLeft: 'text-root-400',
       topRight: 'text-leaf-500',
       bottomLeft: 'text-teal-600',
       bottomRight: 'text-pink-500',
-      orbA: 'bg-leaf-500/12',
-      orbB: 'bg-pink-400/16',
+      orbA: 'radial-gradient(circle, rgba(0, 166, 81, 0.1) 0%, transparent 70%)',
+      orbB: 'radial-gradient(circle, rgba(240, 120, 152, 0.14) 0%, transparent 70%)',
     },
   }[variant];
 
@@ -182,17 +180,17 @@ export function ScrollBgMotifs({ targetRef, variant = 'warm' }: ScrollBgMotifsPr
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
     >
-      {/* Soft drifting ambient bubbles/orbs */}
-      <motion.div
-        style={motionOff ? undefined : { y: ySlowDown, x: xDriftRight, scale: scalePulse }}
-        className={`absolute -top-12 -left-16 h-56 w-56 rounded-full blur-3xl ${palette.orbA}`}
+      {/* Zero-blur radial ambient glows */}
+      <div
+        style={{ background: palette.orbA }}
+        className="absolute -top-16 -left-16 h-64 w-64 rounded-full"
       />
-      <motion.div
-        style={motionOff ? undefined : { y: ySlowUp, x: xDriftLeft, scale: scalePulse }}
-        className={`absolute -right-16 -bottom-12 h-64 w-64 rounded-full blur-3xl ${palette.orbB}`}
+      <div
+        style={{ background: palette.orbB }}
+        className="absolute -right-16 -bottom-16 h-72 w-72 rounded-full"
       />
 
-      {/* Top-left floating motif */}
+      {/* Top-left floating motif (tablet/desktop) */}
       <motion.div
         style={motionOff ? undefined : { y: yMediumUp, x: xDriftRight, rotate: rotateCW }}
         className={`absolute top-10 left-[4%] hidden sm:block ${palette.topLeft}`}
@@ -213,24 +211,24 @@ export function ScrollBgMotifs({ targetRef, variant = 'warm' }: ScrollBgMotifsPr
       >
         <FloatingDrift duration={7.5} reducedMotion={motionOff}>
           {variant === 'botanical' ? (
-            <LeafSvg className="h-12 w-12 sm:h-14 sm:w-14" />
+            <LeafSvg className="h-11 w-11 sm:h-14 sm:w-14" />
           ) : (
-            <RingSmileSvg className="h-12 w-12 sm:h-16 sm:w-16" />
+            <RingSmileSvg className="h-11 w-11 sm:h-16 sm:w-16" />
           )}
         </FloatingDrift>
       </motion.div>
 
-      {/* Bottom-left floating motif */}
+      {/* Bottom-left floating motif (tablet/desktop) */}
       <motion.div
-        style={motionOff ? undefined : { y: ySlowUp, x: xDriftRight, rotate: rotateCCW }}
-        className={`absolute bottom-12 left-[6%] ${palette.bottomLeft}`}
+        style={motionOff ? undefined : { y: yMediumUp, x: xDriftRight, rotate: rotateCCW }}
+        className={`absolute bottom-12 left-[6%] hidden sm:block ${palette.bottomLeft}`}
       >
         <FloatingDrift duration={8.2} reducedMotion={motionOff}>
           <SeedSvg className="h-11 w-14 sm:h-12 sm:w-16" />
         </FloatingDrift>
       </motion.div>
 
-      {/* Bottom-right floating motif */}
+      {/* Bottom-right floating motif (tablet/desktop) */}
       <motion.div
         style={motionOff ? undefined : { y: yMediumUp, x: xDriftLeft, rotate: rotateCW }}
         className={`absolute right-[6%] bottom-10 hidden sm:block ${palette.bottomRight}`}

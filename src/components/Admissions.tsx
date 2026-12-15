@@ -153,7 +153,7 @@ export function Admissions() {
           {/* Right column: Enquiry form */}
           <motion.div
             variants={fadeUp}
-            className="rounded-3xl border border-teal-200/80 bg-cream/95 p-6 shadow-sm backdrop-blur-xs sm:p-8 lg:col-span-7"
+            className="rounded-3xl border border-teal-200/80 bg-cream/95 p-6 shadow-sm sm:p-8 lg:col-span-7"
           >
             <h3 className="font-display text-2xl font-bold text-ink">Send an enquiry</h3>
             <p className="mt-1.5 text-base text-ink-muted">
