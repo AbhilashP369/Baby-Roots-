@@ -61,69 +61,162 @@ function GalleryCardMedia({
   );
 }
 
-const PARTING_BATCHES = [
-  { left: GALLERY_ITEMS[0], right: GALLERY_ITEMS[1], range: [0.04, 0.24] as const, tilt: 2 },
-  { left: GALLERY_ITEMS[2], right: GALLERY_ITEMS[3], range: [0.2, 0.4] as const, tilt: -3 },
-  { left: GALLERY_ITEMS[4], right: GALLERY_ITEMS[5], range: [0.36, 0.56] as const, tilt: 4 },
-  { left: GALLERY_ITEMS[1], right: GALLERY_ITEMS[4], range: [0.52, 0.72] as const, tilt: -2 },
-  { left: GALLERY_ITEMS[3], right: GALLERY_ITEMS[0], range: [0.68, 0.88] as const, tilt: 3 },
+interface ScatteredPolaroidConfig {
+  item: GalleryItem;
+  topClass: string;
+  leftClass: string;
+  startRotate: number;
+  dir: -1 | 1;
+  range: readonly [number, number];
+  zIndex: number;
+}
+
+const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
+  // Batch 1 (frontmost, parts first: 0.04 -> 0.24)
+  {
+    item: GALLERY_ITEMS[0],
+    topClass: 'top-[4%] sm:top-[6%]',
+    leftClass: 'left-[4%] sm:left-[12%]',
+    startRotate: -9,
+    dir: -1,
+    range: [0.04, 0.24],
+    zIndex: 55,
+  },
+  {
+    item: GALLERY_ITEMS[1],
+    topClass: 'top-[8%] sm:top-[10%]',
+    leftClass: 'left-[48%] sm:left-[56%]',
+    startRotate: 8,
+    dir: 1,
+    range: [0.04, 0.24],
+    zIndex: 54,
+  },
+  // Batch 2 (0.20 -> 0.40)
+  {
+    item: GALLERY_ITEMS[6] ?? GALLERY_ITEMS[2],
+    topClass: 'top-[32%] sm:top-[28%]',
+    leftClass: 'left-[10%] sm:left-[24%]',
+    startRotate: 7,
+    dir: -1,
+    range: [0.2, 0.4],
+    zIndex: 45,
+  },
+  {
+    item: GALLERY_ITEMS[7] ?? GALLERY_ITEMS[3],
+    topClass: 'top-[30%] sm:top-[26%]',
+    leftClass: 'left-[50%] sm:left-[64%]',
+    startRotate: -7,
+    dir: 1,
+    range: [0.2, 0.4],
+    zIndex: 44,
+  },
+  // Batch 3 (0.36 -> 0.56)
+  {
+    item: GALLERY_ITEMS[8] ?? GALLERY_ITEMS[4],
+    topClass: 'top-[14%] sm:top-[4%]',
+    leftClass: 'left-[26%] sm:left-[36%]',
+    startRotate: -4,
+    dir: -1,
+    range: [0.36, 0.56],
+    zIndex: 35,
+  },
+  {
+    item: GALLERY_ITEMS[9] ?? GALLERY_ITEMS[5],
+    topClass: 'top-[48%] sm:top-[44%]',
+    leftClass: 'left-[44%] sm:left-[48%]',
+    startRotate: 10,
+    dir: 1,
+    range: [0.36, 0.56],
+    zIndex: 34,
+  },
+  // Batch 4 (0.52 -> 0.72)
+  {
+    item: GALLERY_ITEMS[10] ?? GALLERY_ITEMS[1],
+    topClass: 'top-[52%] sm:top-[46%]',
+    leftClass: 'left-[2%] sm:left-[6%]',
+    startRotate: -11,
+    dir: -1,
+    range: [0.52, 0.72],
+    zIndex: 25,
+  },
+  {
+    item: GALLERY_ITEMS[4],
+    topClass: 'top-[2%] sm:top-[4%]',
+    leftClass: 'left-[52%] sm:left-[72%]',
+    startRotate: 6,
+    dir: 1,
+    range: [0.52, 0.72],
+    zIndex: 24,
+  },
+  // Batch 5 (innermost, parts last: 0.68 -> 0.88)
+  {
+    item: GALLERY_ITEMS[3],
+    topClass: 'top-[22%] sm:top-[22%]',
+    leftClass: 'left-[-2%] sm:left-[2%]',
+    startRotate: 5,
+    dir: -1,
+    range: [0.68, 0.88],
+    zIndex: 15,
+  },
+  {
+    item: GALLERY_ITEMS[0],
+    topClass: 'top-[42%] sm:top-[38%]',
+    leftClass: 'left-[24%] sm:left-[30%]',
+    startRotate: -6,
+    dir: -1,
+    range: [0.68, 0.88],
+    zIndex: 14,
+  },
+  {
+    item: GALLERY_ITEMS[2],
+    topClass: 'top-[46%] sm:top-[42%]',
+    leftClass: 'left-[54%] sm:left-[70%]',
+    startRotate: -9,
+    dir: 1,
+    range: [0.68, 0.88],
+    zIndex: 13,
+  },
+  {
+    item: GALLERY_ITEMS[5],
+    topClass: 'top-[18%] sm:top-[16%]',
+    leftClass: 'left-[34%] sm:left-[44%]',
+    startRotate: 4,
+    dir: 1,
+    range: [0.68, 0.88],
+    zIndex: 12,
+  },
 ];
 
-function PartingPhotoBatch({
-  leftItem,
-  rightItem,
-  range,
-  tilt,
-  zIndex,
+function PolaroidCard({
+  config,
   progress,
 }: {
-  leftItem: GalleryItem;
-  rightItem: GalleryItem;
-  range: readonly [number, number];
-  tilt: number;
-  zIndex: number;
+  config: ScatteredPolaroidConfig;
   progress: MotionValue<number>;
 }) {
-  const [start, end] = range;
-  const leftX = useTransform(progress, [start, end], ['0%', '-135%']);
-  const rightX = useTransform(progress, [start, end], ['0%', '135%']);
-  const leftRotate = useTransform(progress, [start, end], [-tilt, -18]);
-  const rightRotate = useTransform(progress, [start, end], [tilt, 18]);
+  const [start, end] = config.range;
+  const targetX = config.dir === -1 ? '-220%' : '220%';
+  const targetRotate = config.startRotate + config.dir * 22;
+
+  const x = useTransform(progress, [start, end], ['0%', targetX]);
+  const rotate = useTransform(progress, [start, end], [config.startRotate, targetRotate]);
   const opacity = useTransform(progress, [start, end - 0.03, end], [1, 0.95, 0]);
 
   return (
-    <div
-      style={{ zIndex }}
-      className="pointer-events-none absolute inset-0 flex items-center justify-center"
+    <motion.div
+      style={{ x, rotate, opacity, zIndex: config.zIndex }}
+      className={`pointer-events-none absolute w-[46%] max-w-[205px] rounded-md border border-stone-200/90 bg-white p-2 pb-7 shadow-xl sm:w-[27%] sm:max-w-[250px] sm:p-2.5 sm:pb-9 ${config.topClass} ${config.leftClass}`}
     >
-      <div className="flex h-full w-full items-stretch justify-center gap-2 sm:gap-3">
-        <motion.div
-          style={{ x: leftX, rotate: leftRotate, opacity }}
-          className="h-full w-1/2 overflow-hidden rounded-3xl border-4 border-cream bg-cream shadow-2xl"
-        >
-          <img
-            src={leftItem.thumb || leftItem.src}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className={`h-full w-full object-cover ${leftItem.objectPosClass ?? 'object-center'}`}
-          />
-        </motion.div>
-
-        <motion.div
-          style={{ x: rightX, rotate: rightRotate, opacity }}
-          className="h-full w-1/2 overflow-hidden rounded-3xl border-4 border-cream bg-cream shadow-2xl"
-        >
-          <img
-            src={rightItem.thumb || rightItem.src}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className={`h-full w-full object-cover ${rightItem.objectPosClass ?? 'object-center'}`}
-          />
-        </motion.div>
+      <div className="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-teal-50">
+        <img
+          src={config.item.thumb || config.item.src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className={`h-full w-full object-cover ${config.item.objectPosClass ?? 'object-center'}`}
+        />
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -374,14 +467,10 @@ export function PhotoGallery() {
                   aria-hidden="true"
                   className="pointer-events-none absolute -inset-x-2 -top-4 -bottom-4 z-30 min-h-[420px] overflow-hidden sm:-inset-x-4 sm:min-h-[480px]"
                 >
-                  {PARTING_BATCHES.map((batch, idx) => (
-                    <PartingPhotoBatch
+                  {SCATTERED_POLAROIDS.map((polaroid, idx) => (
+                    <PolaroidCard
                       key={idx}
-                      leftItem={batch.left}
-                      rightItem={batch.right}
-                      range={batch.range}
-                      tilt={batch.tilt}
-                      zIndex={50 - idx * 10}
+                      config={polaroid}
                       progress={curtainProgress}
                     />
                   ))}
