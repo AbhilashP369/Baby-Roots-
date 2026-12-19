@@ -4,9 +4,6 @@ import {
   motion,
   useInView,
   useReducedMotion,
-  useScroll,
-  useTransform,
-  type MotionValue,
   type PanInfo,
 } from 'framer-motion';
 import { Camera, ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -61,177 +58,8 @@ function GalleryCardMedia({
   );
 }
 
-interface ScatteredPolaroidConfig {
-  item: GalleryItem;
-  topClass: string;
-  leftClass: string;
-  startRotate: number;
-  dir: -1 | 1;
-  range: readonly [number, number];
-  zIndex: number;
-  desktopOnly?: boolean;
-}
-
-const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
-  // Batch 1 (frontmost, parts first: 0.04 -> 0.24)
-  {
-    item: GALLERY_ITEMS[0],
-    topClass: 'top-[4%] sm:top-[6%]',
-    leftClass: 'left-[2%] sm:left-[8%]',
-    startRotate: -9,
-    dir: -1,
-    range: [0.04, 0.24],
-    zIndex: 55,
-  },
-  {
-    item: GALLERY_ITEMS[1],
-    topClass: 'top-[6%] sm:top-[8%]',
-    leftClass: 'left-[48%] sm:left-[62%]',
-    startRotate: 8,
-    dir: 1,
-    range: [0.04, 0.24],
-    zIndex: 54,
-    desktopOnly: true,
-  },
-  // Batch 2 (0.20 -> 0.40)
-  {
-    item: GALLERY_ITEMS[6] ?? GALLERY_ITEMS[2],
-    topClass: 'top-[32%] sm:top-[28%]',
-    leftClass: 'left-[6%] sm:left-[22%]',
-    startRotate: 7,
-    dir: -1,
-    range: [0.2, 0.4],
-    zIndex: 45,
-    desktopOnly: true,
-  },
-  {
-    item: GALLERY_ITEMS[7] ?? GALLERY_ITEMS[3],
-    topClass: 'top-[34%] sm:top-[32%]',
-    leftClass: 'left-[46%] sm:left-[66%]',
-    startRotate: -7,
-    dir: 1,
-    range: [0.2, 0.4],
-    zIndex: 44,
-  },
-  // Batch 3 (0.36 -> 0.56)
-  {
-    item: GALLERY_ITEMS[8] ?? GALLERY_ITEMS[4],
-    topClass: 'top-[14%] sm:top-[4%]',
-    leftClass: 'left-[24%] sm:left-[36%]',
-    startRotate: -4,
-    dir: -1,
-    range: [0.36, 0.56],
-    zIndex: 35,
-  },
-  {
-    item: GALLERY_ITEMS[9] ?? GALLERY_ITEMS[5],
-    topClass: 'top-[54%] sm:top-[52%]',
-    leftClass: 'left-[40%] sm:left-[48%]',
-    startRotate: 10,
-    dir: 1,
-    range: [0.36, 0.56],
-    zIndex: 34,
-    desktopOnly: true,
-  },
-  // Batch 4 (0.52 -> 0.72)
-  {
-    item: GALLERY_ITEMS[10] ?? GALLERY_ITEMS[1],
-    topClass: 'top-[58%] sm:top-[54%]',
-    leftClass: 'left-[2%] sm:left-[6%]',
-    startRotate: -11,
-    dir: -1,
-    range: [0.52, 0.72],
-    zIndex: 25,
-    desktopOnly: true,
-  },
-  {
-    item: GALLERY_ITEMS[4],
-    topClass: 'top-[2%] sm:top-[4%]',
-    leftClass: 'left-[50%] sm:left-[74%]',
-    startRotate: 6,
-    dir: 1,
-    range: [0.52, 0.72],
-    zIndex: 24,
-  },
-  // Batch 5 (innermost, parts last: 0.68 -> 0.88)
-  {
-    item: GALLERY_ITEMS[3],
-    topClass: 'top-[24%] sm:top-[28%]',
-    leftClass: 'left-[-4%] sm:left-[0%]',
-    startRotate: 5,
-    dir: -1,
-    range: [0.68, 0.88],
-    zIndex: 15,
-  },
-  {
-    item: GALLERY_ITEMS[0],
-    topClass: 'top-[48%] sm:top-[48%]',
-    leftClass: 'left-[20%] sm:left-[28%]',
-    startRotate: -6,
-    dir: -1,
-    range: [0.68, 0.88],
-    zIndex: 14,
-    desktopOnly: true,
-  },
-  {
-    item: GALLERY_ITEMS[2],
-    topClass: 'top-[56%] sm:top-[54%]',
-    leftClass: 'left-[48%] sm:left-[72%]',
-    startRotate: -9,
-    dir: 1,
-    range: [0.68, 0.88],
-    zIndex: 13,
-  },
-  {
-    item: GALLERY_ITEMS[5],
-    topClass: 'top-[26%] sm:top-[26%]',
-    leftClass: 'left-[32%] sm:left-[44%]',
-    startRotate: 4,
-    dir: 1,
-    range: [0.68, 0.88],
-    zIndex: 12,
-    desktopOnly: true,
-  },
-];
-
-function PolaroidCard({
-  config,
-  progress,
-}: {
-  config: ScatteredPolaroidConfig;
-  progress: MotionValue<number>;
-}) {
-  const [start, end] = config.range;
-  const targetX = config.dir === -1 ? '-220%' : '220%';
-  const targetRotate = config.startRotate + config.dir * 22;
-
-  const x = useTransform(progress, [start, end], ['0%', targetX]);
-  const rotate = useTransform(progress, [start, end], [config.startRotate, targetRotate]);
-  const opacity = useTransform(progress, [start, end - 0.03, end], [1, 0.95, 0]);
-
-  return (
-    <motion.div
-      style={{ x, rotate, opacity, zIndex: config.zIndex, willChange: 'transform, opacity' }}
-      className={`pointer-events-none absolute w-[54%] max-w-[230px] rounded-md border border-stone-200/90 bg-white p-2 pb-6 shadow-md sm:w-[30%] sm:max-w-[290px] sm:p-2.5 sm:pb-9 sm:shadow-xl ${
-        config.desktopOnly ? 'hidden sm:block' : ''
-      } ${config.topClass} ${config.leftClass}`}
-    >
-      <div className="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-teal-50">
-        <img
-          src={config.item.thumb || config.item.src}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className={`h-full w-full object-cover ${config.item.objectPosClass ?? 'object-center'}`}
-        />
-      </div>
-    </motion.div>
-  );
-}
-
 export function PhotoGallery() {
   const sectionRef = useRef<HTMLElement>(null);
-  const pinWrapperRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -245,12 +73,6 @@ export function PhotoGallery() {
   const shouldReduceMotion = useReducedMotion();
   const isGalleryInView = useInView(sectionRef, { amount: 'some' });
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // 5-batch sequential parting curtain pinned while scrolling down over the visible gallery
-  const { scrollYProgress: curtainProgress } = useScroll({
-    target: pinWrapperRef,
-    offset: ['start start', 'end end'],
-  });
 
   const categoryCounts = useMemo(() => {
     const counts: Record<CategoryFilter, number> = {
@@ -428,95 +250,64 @@ export function PhotoGallery() {
         ref={sectionRef}
         id="gallery"
         aria-labelledby="gallery-heading"
-        className="relative scroll-mt-24 overflow-x-clip bg-gradient-to-b from-[#FAF3E8] via-[#FCF7EF] to-teal-50/70 py-16 sm:py-20 lg:py-24"
+        className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#FAF3E8] via-[#FCF7EF] to-teal-50/70 py-16 sm:py-20 lg:py-24"
       >
         <ScrollBgMotifs targetRef={sectionRef} variant="warm" />
 
-        <div
-          ref={pinWrapperRef}
-          className={`relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${
-            shouldReduceMotion ? '' : 'h-[175vh] sm:h-[215vh]'
-          }`}
-        >
-          <div
-            className={
-              shouldReduceMotion
-                ? ''
-                : 'sticky top-20 flex min-h-[calc(100vh-5rem)] flex-col justify-center overflow-x-clip py-4'
+        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          {/* Center-aligned header */}
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={
+              shouldReduceMotion ? { duration: 0 } : { duration: 0.6, ease: MOTION_EASE }
             }
+            className="mx-auto max-w-2xl text-center"
           >
-            {!shouldReduceMotion && (
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
-              >
-                {SCATTERED_POLAROIDS.map((polaroid, idx) => (
-                  <PolaroidCard
-                    key={idx}
-                    config={polaroid}
-                    progress={curtainProgress}
-                  />
-                ))}
-              </div>
-            )}
-
-            {/* Center-aligned header */}
-            <motion.div
-              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={
-                shouldReduceMotion ? { duration: 0 } : { duration: 0.6, ease: MOTION_EASE }
-              }
-              className="mx-auto max-w-2xl text-center"
+            <div className="flex justify-center">
+              <SectionEyebrow label="GALLERY" />
+            </div>
+            <h2
+              id="gallery-heading"
+              className="mt-2 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl"
             >
-              <div className="flex justify-center">
-                <SectionEyebrow label="GALLERY" />
-              </div>
-              <h2
-                id="gallery-heading"
-                className="mt-2 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl"
-              >
-                Moments of calm, play, and discovery
-              </h2>
-              <p className="mt-2 text-base text-ink-muted">
-                Swipe or use arrows to browse — tap any photo to view larger.
-              </p>
-            </motion.div>
+              Moments of calm, play, and discovery
+            </h2>
+            <p className="mt-2 text-base text-ink-muted">
+              Swipe or use arrows to browse — tap any photo to view larger.
+            </p>
+          </motion.div>
 
-            {/* Always-visible normal gallery underneath the parting Polaroid pile */}
-            <div className="relative mt-8">
-
-              <div>
-              {/* Centered category tabs ("All", Trip, Activity, Programs, Classroom) */}
-              <div className="flex flex-col items-center justify-center gap-4">
-                <div
-                  role="group"
-                  aria-label="Filter gallery by category"
-                  className="flex max-w-full flex-wrap items-center justify-center gap-2 pb-1"
-                >
-                  {categoryOptions.map((category) => {
-                    const active = selectedCategory === category;
-                    const count = categoryCounts[category];
-                    return (
-                      <button
-                        key={category}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => setSelectedCategory(category)}
-                        className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
-                          active
-                            ? 'border-pink-500 bg-pink-500 text-ink shadow-xs'
-                            : 'border-teal-200/80 bg-cream/90 text-ink-muted hover:border-teal-300 hover:bg-teal-50 hover:text-ink'
-                        }`}
-                      >
-                        <span>{category}</span>{' '}
-                        <span className={active ? 'text-ink/80' : 'text-ink-muted/80'}>({count})</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+          {/* Centered category tabs ("All", Trip, Activity, Programs, Classroom) */}
+          <div className="mt-8 flex flex-col items-center justify-center gap-4">
+            <div
+              role="group"
+              aria-label="Filter gallery by category"
+              className="flex max-w-full flex-wrap items-center justify-center gap-2 pb-1"
+            >
+              {categoryOptions.map((category) => {
+                const active = selectedCategory === category;
+                const count = categoryCounts[category];
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setSelectedCategory(category)}
+                    className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                      active
+                        ? 'border-pink-500 bg-pink-500 text-ink shadow-xs'
+                        : 'border-teal-200/80 bg-cream/90 text-ink-muted hover:border-teal-300 hover:bg-teal-50 hover:text-ink'
+                    }`}
+                  >
+                    <span>{category}</span>{' '}
+                    <span className={active ? 'text-ink/80' : 'text-ink-muted/80'}>({count})</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
           {/* Minimal Horizontal Side Slider */}
           {filteredItems.length === 0 ? (
@@ -629,9 +420,6 @@ export function PhotoGallery() {
               )}
             </div>
           )}
-            </div>
-          </div>
-          </div>
         </div>
       </section>
 
