@@ -77,7 +77,7 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
   {
     item: GALLERY_ITEMS[0],
     topClass: 'top-[4%] sm:top-[6%]',
-    leftClass: 'left-[4%] sm:left-[12%]',
+    leftClass: 'left-[2%] sm:left-[8%]',
     startRotate: -9,
     dir: -1,
     range: [0.04, 0.24],
@@ -85,8 +85,8 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
   },
   {
     item: GALLERY_ITEMS[1],
-    topClass: 'top-[8%] sm:top-[10%]',
-    leftClass: 'left-[48%] sm:left-[56%]',
+    topClass: 'top-[6%] sm:top-[8%]',
+    leftClass: 'left-[48%] sm:left-[62%]',
     startRotate: 8,
     dir: 1,
     range: [0.04, 0.24],
@@ -97,7 +97,7 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
   {
     item: GALLERY_ITEMS[6] ?? GALLERY_ITEMS[2],
     topClass: 'top-[32%] sm:top-[28%]',
-    leftClass: 'left-[10%] sm:left-[24%]',
+    leftClass: 'left-[6%] sm:left-[22%]',
     startRotate: 7,
     dir: -1,
     range: [0.2, 0.4],
@@ -106,8 +106,8 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
   },
   {
     item: GALLERY_ITEMS[7] ?? GALLERY_ITEMS[3],
-    topClass: 'top-[30%] sm:top-[26%]',
-    leftClass: 'left-[50%] sm:left-[64%]',
+    topClass: 'top-[34%] sm:top-[32%]',
+    leftClass: 'left-[46%] sm:left-[66%]',
     startRotate: -7,
     dir: 1,
     range: [0.2, 0.4],
@@ -117,7 +117,7 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
   {
     item: GALLERY_ITEMS[8] ?? GALLERY_ITEMS[4],
     topClass: 'top-[14%] sm:top-[4%]',
-    leftClass: 'left-[26%] sm:left-[36%]',
+    leftClass: 'left-[24%] sm:left-[36%]',
     startRotate: -4,
     dir: -1,
     range: [0.36, 0.56],
@@ -125,8 +125,8 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
   },
   {
     item: GALLERY_ITEMS[9] ?? GALLERY_ITEMS[5],
-    topClass: 'top-[48%] sm:top-[44%]',
-    leftClass: 'left-[44%] sm:left-[48%]',
+    topClass: 'top-[54%] sm:top-[52%]',
+    leftClass: 'left-[40%] sm:left-[48%]',
     startRotate: 10,
     dir: 1,
     range: [0.36, 0.56],
@@ -136,7 +136,7 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
   // Batch 4 (0.52 -> 0.72)
   {
     item: GALLERY_ITEMS[10] ?? GALLERY_ITEMS[1],
-    topClass: 'top-[52%] sm:top-[46%]',
+    topClass: 'top-[58%] sm:top-[54%]',
     leftClass: 'left-[2%] sm:left-[6%]',
     startRotate: -11,
     dir: -1,
@@ -147,7 +147,7 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
   {
     item: GALLERY_ITEMS[4],
     topClass: 'top-[2%] sm:top-[4%]',
-    leftClass: 'left-[52%] sm:left-[72%]',
+    leftClass: 'left-[50%] sm:left-[74%]',
     startRotate: 6,
     dir: 1,
     range: [0.52, 0.72],
@@ -156,8 +156,8 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
   // Batch 5 (innermost, parts last: 0.68 -> 0.88)
   {
     item: GALLERY_ITEMS[3],
-    topClass: 'top-[22%] sm:top-[22%]',
-    leftClass: 'left-[-2%] sm:left-[2%]',
+    topClass: 'top-[24%] sm:top-[28%]',
+    leftClass: 'left-[-4%] sm:left-[0%]',
     startRotate: 5,
     dir: -1,
     range: [0.68, 0.88],
@@ -165,8 +165,8 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
   },
   {
     item: GALLERY_ITEMS[0],
-    topClass: 'top-[42%] sm:top-[38%]',
-    leftClass: 'left-[24%] sm:left-[30%]',
+    topClass: 'top-[48%] sm:top-[48%]',
+    leftClass: 'left-[20%] sm:left-[28%]',
     startRotate: -6,
     dir: -1,
     range: [0.68, 0.88],
@@ -175,8 +175,8 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
   },
   {
     item: GALLERY_ITEMS[2],
-    topClass: 'top-[46%] sm:top-[42%]',
-    leftClass: 'left-[54%] sm:left-[70%]',
+    topClass: 'top-[56%] sm:top-[54%]',
+    leftClass: 'left-[48%] sm:left-[72%]',
     startRotate: -9,
     dir: 1,
     range: [0.68, 0.88],
@@ -184,8 +184,8 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
   },
   {
     item: GALLERY_ITEMS[5],
-    topClass: 'top-[18%] sm:top-[16%]',
-    leftClass: 'left-[34%] sm:left-[44%]',
+    topClass: 'top-[26%] sm:top-[26%]',
+    leftClass: 'left-[32%] sm:left-[44%]',
     startRotate: 4,
     dir: 1,
     range: [0.68, 0.88],
@@ -212,7 +212,7 @@ function PolaroidCard({
   return (
     <motion.div
       style={{ x, rotate, opacity, zIndex: config.zIndex, willChange: 'transform, opacity' }}
-      className={`pointer-events-none absolute w-[48%] max-w-[205px] rounded-md border border-stone-200/90 bg-white p-2 pb-6 shadow-md sm:w-[27%] sm:max-w-[250px] sm:p-2.5 sm:pb-9 sm:shadow-xl ${
+      className={`pointer-events-none absolute w-[54%] max-w-[230px] rounded-md border border-stone-200/90 bg-white p-2 pb-6 shadow-md sm:w-[30%] sm:max-w-[290px] sm:p-2.5 sm:pb-9 sm:shadow-xl ${
         config.desktopOnly ? 'hidden sm:block' : ''
       } ${config.topClass} ${config.leftClass}`}
     >
@@ -445,6 +445,21 @@ export function PhotoGallery() {
                 : 'sticky top-20 flex min-h-[calc(100vh-5rem)] flex-col justify-center overflow-x-clip py-4'
             }
           >
+            {!shouldReduceMotion && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
+              >
+                {SCATTERED_POLAROIDS.map((polaroid, idx) => (
+                  <PolaroidCard
+                    key={idx}
+                    config={polaroid}
+                    progress={curtainProgress}
+                  />
+                ))}
+              </div>
+            )}
+
             {/* Center-aligned header */}
             <motion.div
               initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
@@ -469,22 +484,8 @@ export function PhotoGallery() {
               </p>
             </motion.div>
 
-            {/* 5-batch parting curtain over the always-visible normal gallery */}
+            {/* Always-visible normal gallery underneath the parting Polaroid pile */}
             <div className="relative mt-8">
-              {!shouldReduceMotion && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-x-2 -top-4 -bottom-4 z-30 min-h-[420px] overflow-hidden sm:-inset-x-4 sm:min-h-[480px]"
-                >
-                  {SCATTERED_POLAROIDS.map((polaroid, idx) => (
-                    <PolaroidCard
-                      key={idx}
-                      config={polaroid}
-                      progress={curtainProgress}
-                    />
-                  ))}
-                </div>
-              )}
 
               <div>
               {/* Centered category tabs ("All", Trip, Activity, Programs, Classroom) */}
