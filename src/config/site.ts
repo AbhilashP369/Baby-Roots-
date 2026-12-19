@@ -74,10 +74,10 @@ export const SITE_CONFIG = {
   admissions: {
     ageRequirement: 'Admits children from six months old.',
     whatToBring: [
-      '[PLACEHOLDER: What to bring item 1]',
-      '[PLACEHOLDER: What to bring item 2]',
-      '[PLACEHOLDER: What to bring item 3]',
-      '[PLACEHOLDER: What to bring item 4]',
+      "Child's birth certificate (copy)",
+      '2 passport-size photographs',
+      'Parent/guardian ID proof',
+      'Vaccination record (if available)',
     ],
   },
 
