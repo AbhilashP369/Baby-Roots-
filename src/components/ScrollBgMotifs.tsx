@@ -204,10 +204,10 @@ export function ScrollBgMotifs({ targetRef, variant = 'warm' }: ScrollBgMotifsPr
         </FloatingDrift>
       </motion.div>
 
-      {/* Top-right floating motif */}
+      {/* Top-right floating motif (tablet/desktop) */}
       <motion.div
         style={motionOff ? undefined : { y: ySlowDown, x: xDriftLeft, rotate: rotateCCW }}
-        className={`absolute top-14 right-[5%] ${palette.topRight}`}
+        className={`absolute top-14 right-[5%] hidden sm:block ${palette.topRight}`}
       >
         <FloatingDrift duration={7.5} reducedMotion={motionOff}>
           {variant === 'botanical' ? (

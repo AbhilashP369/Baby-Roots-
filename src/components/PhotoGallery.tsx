@@ -69,6 +69,7 @@ interface ScatteredPolaroidConfig {
   dir: -1 | 1;
   range: readonly [number, number];
   zIndex: number;
+  desktopOnly?: boolean;
 }
 
 const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
@@ -90,6 +91,7 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
     dir: 1,
     range: [0.04, 0.24],
     zIndex: 54,
+    desktopOnly: true,
   },
   // Batch 2 (0.20 -> 0.40)
   {
@@ -100,6 +102,7 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
     dir: -1,
     range: [0.2, 0.4],
     zIndex: 45,
+    desktopOnly: true,
   },
   {
     item: GALLERY_ITEMS[7] ?? GALLERY_ITEMS[3],
@@ -128,6 +131,7 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
     dir: 1,
     range: [0.36, 0.56],
     zIndex: 34,
+    desktopOnly: true,
   },
   // Batch 4 (0.52 -> 0.72)
   {
@@ -138,6 +142,7 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
     dir: -1,
     range: [0.52, 0.72],
     zIndex: 25,
+    desktopOnly: true,
   },
   {
     item: GALLERY_ITEMS[4],
@@ -166,6 +171,7 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
     dir: -1,
     range: [0.68, 0.88],
     zIndex: 14,
+    desktopOnly: true,
   },
   {
     item: GALLERY_ITEMS[2],
@@ -184,6 +190,7 @@ const SCATTERED_POLAROIDS: ScatteredPolaroidConfig[] = [
     dir: 1,
     range: [0.68, 0.88],
     zIndex: 12,
+    desktopOnly: true,
   },
 ];
 
@@ -204,8 +211,10 @@ function PolaroidCard({
 
   return (
     <motion.div
-      style={{ x, rotate, opacity, zIndex: config.zIndex }}
-      className={`pointer-events-none absolute w-[46%] max-w-[205px] rounded-md border border-stone-200/90 bg-white p-2 pb-7 shadow-xl sm:w-[27%] sm:max-w-[250px] sm:p-2.5 sm:pb-9 ${config.topClass} ${config.leftClass}`}
+      style={{ x, rotate, opacity, zIndex: config.zIndex, willChange: 'transform, opacity' }}
+      className={`pointer-events-none absolute w-[48%] max-w-[205px] rounded-md border border-stone-200/90 bg-white p-2 pb-6 shadow-md sm:w-[27%] sm:max-w-[250px] sm:p-2.5 sm:pb-9 sm:shadow-xl ${
+        config.desktopOnly ? 'hidden sm:block' : ''
+      } ${config.topClass} ${config.leftClass}`}
     >
       <div className="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-teal-50">
         <img
@@ -426,7 +435,7 @@ export function PhotoGallery() {
         <div
           ref={pinWrapperRef}
           className={`relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${
-            shouldReduceMotion ? '' : 'h-[235vh]'
+            shouldReduceMotion ? '' : 'h-[175vh] sm:h-[215vh]'
           }`}
         >
           <div
