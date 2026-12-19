@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Quote } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { REVIEW_ITEMS } from '../config/reviews';
 import {
   createFadeUpVariants,
@@ -14,7 +14,7 @@ export function Reviews() {
   const sectionRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const fadeUp = createFadeUpVariants(shouldReduceMotion);
-  const stagger = createStaggerContainerVariants(shouldReduceMotion, 0.1);
+  const stagger = createStaggerContainerVariants(shouldReduceMotion, 0.08);
 
   return (
     <section
@@ -50,13 +50,13 @@ export function Reviews() {
           whileInView="visible"
           viewport={VIEWPORT_ONCE}
           variants={stagger}
-          className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3"
+          className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {REVIEW_ITEMS.map((review, index) => (
             <motion.article
               key={review.id}
               variants={fadeUp}
-              className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-teal-200/80 bg-cream/95 p-6 shadow-xs sm:p-7"
+              className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-teal-200/80 bg-cream/95 p-4 shadow-xs sm:p-5"
             >
               <span
                 aria-hidden="true"
@@ -65,33 +65,44 @@ export function Reviews() {
                 }`}
               />
 
-              <div>
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blush-100 text-root-600">
-                  <Quote className="h-5 w-5" aria-hidden="true" />
-                </div>
-
-                {review.image ? (
-                  <img
-                    src={review.image}
-                    alt={`Parent review from ${review.parentName}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="mt-4 w-full rounded-2xl border border-teal-200/60 object-contain"
-                  />
-                ) : (
-                  <p className="mt-4 text-base leading-relaxed text-ink-muted">
-                    {review.quote}
-                  </p>
-                )}
+              <div className="mt-1 overflow-hidden rounded-2xl border border-teal-200/60 bg-[#1f1f1f]">
+                <img
+                  src={review.image}
+                  alt={review.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto w-full object-contain"
+                />
               </div>
 
-              <div className="mt-6 border-t border-teal-100 pt-4">
-                <p className="font-display text-base font-bold text-ink">
-                  {review.parentName}
-                </p>
-                <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
-                  {review.branch}
-                </p>
+              <div className="mt-4 flex items-center justify-between gap-2 px-1">
+                <div>
+                  <p className="font-display text-sm font-bold text-ink">{review.parentName}</p>
+                  {review.stars && (
+                    <div
+                      className="mt-0.5 flex items-center gap-0.5 text-[#E8A33D]"
+                      aria-label={`${review.stars} out of 5 stars`}
+                    >
+                      {Array.from({ length: review.stars }).map((_, starIndex) => (
+                        <Star
+                          key={starIndex}
+                          className="h-3.5 w-3.5 fill-current"
+                          aria-hidden="true"
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide ${
+                    review.source === 'Google Review'
+                      ? 'bg-teal-100 text-teal-700'
+                      : 'bg-blush-100 text-root-600'
+                  }`}
+                >
+                  {review.source}
+                </span>
               </div>
             </motion.article>
           ))}
