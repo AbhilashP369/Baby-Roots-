@@ -121,7 +121,7 @@ export function Branches() {
                         <dt className="text-xs font-semibold uppercase tracking-wide text-teal-700">
                           Phone
                         </dt>
-                        <dd className="mt-1">
+                        <dd className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
                           <a
                             href={branch.phoneHref}
                             className={`inline-flex min-h-11 items-center font-medium ${
@@ -131,6 +131,12 @@ export function Branches() {
                             }`}
                           >
                             {branch.phone}
+                          </a>
+                          <a
+                            href={branch.secondaryPhoneHref}
+                            className="inline-flex min-h-11 items-center font-medium text-ink underline decoration-teal-300 underline-offset-4 hover:text-teal-700"
+                          >
+                            {branch.secondaryPhone}
                           </a>
                         </dd>
                       </div>

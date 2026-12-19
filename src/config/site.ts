@@ -5,6 +5,8 @@ export interface BranchInfo {
   address: string;
   phone: string;
   phoneHref: string;
+  secondaryPhone: string;
+  secondaryPhoneHref: string;
   hours: string;
   mapsUrl: string;
 }
@@ -56,6 +58,8 @@ export const SITE_CONFIG = {
       address: 'near Govt Mixed UP School, Talap, Kannur, Keralam 670002',
       phone: '+91 81119 99762',
       phoneHref: 'tel:+918111999762',
+      secondaryPhone: '+91 81119 99763',
+      secondaryPhoneHref: 'tel:+918111999763',
       hours: '9:00 AM – 5:00 PM',
       mapsUrl: 'https://maps.app.goo.gl/wH2G1UZzCdeKBYid6',
     },
@@ -64,8 +68,10 @@ export const SITE_CONFIG = {
       name: 'Onden Paramp',
       roleLabel: 'Daycare branch',
       address: 'V9HQ+XF9, Kannothumchal, Kannur, Elayavoor, Keralam 670012',
-      phone: '+91 81119 99763',
-      phoneHref: 'tel:+918111999763',
+      phone: '+91 81119 99762',
+      phoneHref: 'tel:+918111999762',
+      secondaryPhone: '+91 81119 99763',
+      secondaryPhoneHref: 'tel:+918111999763',
       hours: '9:30 AM – 5:00 PM',
       mapsUrl: 'https://maps.app.goo.gl/guBeq9u8KfEyWF9s9',
     },
