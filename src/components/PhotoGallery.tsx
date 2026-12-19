@@ -4,6 +4,9 @@ import {
   motion,
   useInView,
   useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
   type PanInfo,
 } from 'framer-motion';
 import { Camera, ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -58,8 +61,75 @@ function GalleryCardMedia({
   );
 }
 
+const PARTING_BATCHES = [
+  { left: GALLERY_ITEMS[0], right: GALLERY_ITEMS[1], range: [0.04, 0.24] as const, tilt: 2 },
+  { left: GALLERY_ITEMS[2], right: GALLERY_ITEMS[3], range: [0.2, 0.4] as const, tilt: -3 },
+  { left: GALLERY_ITEMS[4], right: GALLERY_ITEMS[5], range: [0.36, 0.56] as const, tilt: 4 },
+  { left: GALLERY_ITEMS[1], right: GALLERY_ITEMS[4], range: [0.52, 0.72] as const, tilt: -2 },
+  { left: GALLERY_ITEMS[3], right: GALLERY_ITEMS[0], range: [0.68, 0.88] as const, tilt: 3 },
+];
+
+function PartingPhotoBatch({
+  leftItem,
+  rightItem,
+  range,
+  tilt,
+  zIndex,
+  progress,
+}: {
+  leftItem: GalleryItem;
+  rightItem: GalleryItem;
+  range: readonly [number, number];
+  tilt: number;
+  zIndex: number;
+  progress: MotionValue<number>;
+}) {
+  const [start, end] = range;
+  const leftX = useTransform(progress, [start, end], ['0%', '-135%']);
+  const rightX = useTransform(progress, [start, end], ['0%', '135%']);
+  const leftRotate = useTransform(progress, [start, end], [-tilt, -18]);
+  const rightRotate = useTransform(progress, [start, end], [tilt, 18]);
+  const opacity = useTransform(progress, [start, end - 0.03, end], [1, 0.95, 0]);
+
+  return (
+    <div
+      style={{ zIndex }}
+      className="pointer-events-none absolute inset-0 flex items-center justify-center"
+    >
+      <div className="flex h-full w-full items-stretch justify-center gap-2 sm:gap-3">
+        <motion.div
+          style={{ x: leftX, rotate: leftRotate, opacity }}
+          className="h-full w-1/2 overflow-hidden rounded-3xl border-4 border-cream bg-cream shadow-2xl"
+        >
+          <img
+            src={leftItem.thumb || leftItem.src}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className={`h-full w-full object-cover ${leftItem.objectPosClass ?? 'object-center'}`}
+          />
+        </motion.div>
+
+        <motion.div
+          style={{ x: rightX, rotate: rightRotate, opacity }}
+          className="h-full w-1/2 overflow-hidden rounded-3xl border-4 border-cream bg-cream shadow-2xl"
+        >
+          <img
+            src={rightItem.thumb || rightItem.src}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className={`h-full w-full object-cover ${rightItem.objectPosClass ?? 'object-center'}`}
+          />
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
 export function PhotoGallery() {
   const sectionRef = useRef<HTMLElement>(null);
+  const pinWrapperRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -73,6 +143,12 @@ export function PhotoGallery() {
   const shouldReduceMotion = useReducedMotion();
   const isGalleryInView = useInView(sectionRef, { amount: 'some' });
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // 5-batch sequential parting curtain pinned while scrolling down over the visible gallery
+  const { scrollYProgress: curtainProgress } = useScroll({
+    target: pinWrapperRef,
+    offset: ['start start', 'end end'],
+  });
 
   const categoryCounts = useMemo(() => {
     const counts: Record<CategoryFilter, number> = {
@@ -250,64 +326,98 @@ export function PhotoGallery() {
         ref={sectionRef}
         id="gallery"
         aria-labelledby="gallery-heading"
-        className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#FAF3E8] via-[#FCF7EF] to-teal-50/70 py-16 sm:py-20 lg:py-24"
+        className="relative scroll-mt-24 overflow-x-clip bg-gradient-to-b from-[#FAF3E8] via-[#FCF7EF] to-teal-50/70 py-16 sm:py-20 lg:py-24"
       >
         <ScrollBgMotifs targetRef={sectionRef} variant="warm" />
 
-        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          {/* Center-aligned header */}
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={
-              shouldReduceMotion ? { duration: 0 } : { duration: 0.6, ease: MOTION_EASE }
+        <div
+          ref={pinWrapperRef}
+          className={`relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${
+            shouldReduceMotion ? '' : 'h-[235vh]'
+          }`}
+        >
+          <div
+            className={
+              shouldReduceMotion
+                ? ''
+                : 'sticky top-20 flex min-h-[calc(100vh-5rem)] flex-col justify-center overflow-x-clip py-4'
             }
-            className="mx-auto max-w-2xl text-center"
           >
-            <div className="flex justify-center">
-              <SectionEyebrow label="GALLERY" />
-            </div>
-            <h2
-              id="gallery-heading"
-              className="mt-2 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl"
+            {/* Center-aligned header */}
+            <motion.div
+              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={
+                shouldReduceMotion ? { duration: 0 } : { duration: 0.6, ease: MOTION_EASE }
+              }
+              className="mx-auto max-w-2xl text-center"
             >
-              Moments of calm, play, and discovery
-            </h2>
-            <p className="mt-2 text-base text-ink-muted">
-              Swipe or use arrows to browse — tap any photo to view larger.
-            </p>
-          </motion.div>
+              <div className="flex justify-center">
+                <SectionEyebrow label="GALLERY" />
+              </div>
+              <h2
+                id="gallery-heading"
+                className="mt-2 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl"
+              >
+                Moments of calm, play, and discovery
+              </h2>
+              <p className="mt-2 text-base text-ink-muted">
+                Swipe or use arrows to browse — tap any photo to view larger.
+              </p>
+            </motion.div>
 
-          {/* Centered category tabs ("All", Trip, Activity, Programs, Classroom) */}
-          <div className="mt-8 flex flex-col items-center justify-center gap-4">
-            <div
-              role="group"
-              aria-label="Filter gallery by category"
-              className="flex max-w-full flex-wrap items-center justify-center gap-2 pb-1"
-            >
-              {categoryOptions.map((category) => {
-                const active = selectedCategory === category;
-                const count = categoryCounts[category];
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setSelectedCategory(category)}
-                    className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
-                      active
-                        ? 'border-pink-500 bg-pink-500 text-ink shadow-xs'
-                        : 'border-teal-200/80 bg-cream/90 text-ink-muted hover:border-teal-300 hover:bg-teal-50 hover:text-ink'
-                    }`}
-                  >
-                    <span>{category}</span>{' '}
-                    <span className={active ? 'text-ink/80' : 'text-ink-muted/80'}>({count})</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+            {/* 5-batch parting curtain over the always-visible normal gallery */}
+            <div className="relative mt-8">
+              {!shouldReduceMotion && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-x-2 -top-4 -bottom-4 z-30 min-h-[420px] overflow-hidden sm:-inset-x-4 sm:min-h-[480px]"
+                >
+                  {PARTING_BATCHES.map((batch, idx) => (
+                    <PartingPhotoBatch
+                      key={idx}
+                      leftItem={batch.left}
+                      rightItem={batch.right}
+                      range={batch.range}
+                      tilt={batch.tilt}
+                      zIndex={50 - idx * 10}
+                      progress={curtainProgress}
+                    />
+                  ))}
+                </div>
+              )}
+
+              <div>
+              {/* Centered category tabs ("All", Trip, Activity, Programs, Classroom) */}
+              <div className="flex flex-col items-center justify-center gap-4">
+                <div
+                  role="group"
+                  aria-label="Filter gallery by category"
+                  className="flex max-w-full flex-wrap items-center justify-center gap-2 pb-1"
+                >
+                  {categoryOptions.map((category) => {
+                    const active = selectedCategory === category;
+                    const count = categoryCounts[category];
+                    return (
+                      <button
+                        key={category}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setSelectedCategory(category)}
+                        className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                          active
+                            ? 'border-pink-500 bg-pink-500 text-ink shadow-xs'
+                            : 'border-teal-200/80 bg-cream/90 text-ink-muted hover:border-teal-300 hover:bg-teal-50 hover:text-ink'
+                        }`}
+                      >
+                        <span>{category}</span>{' '}
+                        <span className={active ? 'text-ink/80' : 'text-ink-muted/80'}>({count})</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
           {/* Minimal Horizontal Side Slider */}
           {filteredItems.length === 0 ? (
@@ -420,6 +530,9 @@ export function PhotoGallery() {
               )}
             </div>
           )}
+            </div>
+          </div>
+          </div>
         </div>
       </section>
 
